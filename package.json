@@ -3,20 +3,18 @@
   "packageManager": "bun@1.2.14",
   "scripts": {
     "build": "nuxt build",
-    "dev": "node parse.js && nuxt dev",
-    "generate": "node parse.js && nuxt generate",
+    "dev": "bun weapon && nuxt dev",
+    "generate": "bun weapon && nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "weapon": "node parse.js"
+    "typecheck": "nuxt typecheck",
+    "weapon": "bun scripts/parse.ts"
   },
   "devDependencies": {
     "nuxt": "^4.4.4"
   },
   "dependencies": {
-    "@types/fs-extra": "^11.0.1",
     "@types/papaparse": "^5.3.7",
-    "axios": "^1.3.4",
-    "fs-extra": "^11.1.0",
     "papaparse": "^5.4.0"
   }
 }
