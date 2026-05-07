@@ -1,12 +1,28 @@
 <script setup lang="ts">
 import type { Weapon } from '~/types/Weapon'
-import weapons from '~~/weapon.json'
+import weaponsCsv from '~~/weapon.csv?raw'
 
 interface Props {
   isStream: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), { isStream: false })
+
+const parseWeaponCsv = (csv: string): Weapon[] => {
+  const [headerLine, ...rows] = csv.trim().split('\n')
+  if (!headerLine) return []
+  const headers = headerLine.split(',').map((h) => h.trim())
+  return rows
+    .map((line) => {
+      const values = line.trim().split(',')
+      return Object.fromEntries(
+        headers.map((h, i) => [h, values[i]?.trim() ?? ''])
+      ) as unknown as Weapon
+    })
+    .filter((row) => row.Category && row.Name && row.FileName)
+}
+
+const allWeapons: Weapon[] = parseWeaponCsv(weaponsCsv)
 
 const categories = ref<string[]>([
   'シューター',
@@ -22,7 +38,7 @@ const categories = ref<string[]>([
   'ワイパー',
 ])
 
-const weaponList = ref<Weapon[]>(weapons)
+const weaponList = ref<Weapon[]>(allWeapons)
 
 const selectedCategories = ref<string[]>(categories.value)
 
@@ -41,7 +57,7 @@ const onbuttonClick = () => {
 }
 
 const onCategoryClick = () => {
-  weaponList.value = weapons.filter((w) =>
+  weaponList.value = allWeapons.filter((w) =>
     selectedCategories.value.includes(w.Category)
   )
 }

@@ -3,18 +3,14 @@
   "packageManager": "bun@1.2.14",
   "scripts": {
     "build": "nuxt build",
-    "dev": "bun weapon && nuxt dev",
-    "generate": "bun weapon && nuxt generate",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck",
-    "weapon": "bun scripts/parse.ts"
+    "typecheck": "nuxt typecheck"
   },
   "devDependencies": {
     "nuxt": "^4.4.4"
   },
-  "dependencies": {
-    "@types/papaparse": "^5.3.7",
-    "papaparse": "^5.4.0"
-  }
+  "dependencies": {}
 }
