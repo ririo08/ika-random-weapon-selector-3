@@ -10,7 +10,7 @@
     "weapon": "node parse.js"
   },
   "devDependencies": {
-    "nuxt": "^3.2.2"
+    "nuxt": "^4.4.4"
   },
   "dependencies": {
     "@types/fs-extra": "^11.0.1",

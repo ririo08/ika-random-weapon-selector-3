@@ -1,5 +1,5 @@
 export interface Weapon {
-  Category: string,
-  Name: string,
+  Category: string
+  Name: string
   FileName: string
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Weapon } from '~/@types/Weapon'
-import weapons from '~/weapon.json'
+import type { Weapon } from '~/types/Weapon'
+import weapons from '~~/weapon.json'
 
 interface Props {
   isStream: boolean
@@ -35,7 +35,9 @@ const selectedWeapon = ref<Weapon>({
 const onbuttonClick = () => {
   if (weaponList.value.length === 0) return
   const landomNumber = Math.floor(Math.random() * weaponList.value.length)
-  selectedWeapon.value = weaponList.value[landomNumber]
+  const pickedWeapon = weaponList.value[landomNumber]
+  if (!pickedWeapon) return
+  selectedWeapon.value = pickedWeapon
 }
 
 const onCategoryClick = () => {
