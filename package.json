@@ -1,9 +1,10 @@
 {
   "private": true,
+  "packageManager": "bun@1.2.14",
   "scripts": {
     "build": "nuxt build",
-    "dev": "yarn weapon && nuxt dev",
-    "generate": "yarn weapon && nuxt generate",
+    "dev": "node parse.js && nuxt dev",
+    "generate": "node parse.js && nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "weapon": "node parse.js"

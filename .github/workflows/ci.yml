@@ -29,23 +29,14 @@ jobs:
           node-version: ${{ matrix.node }}
           check-latest: true
 
-      - name: Get yarn cache directory path 🛠
-        id: yarn-cache-dir-path
-        run: echo "::set-output name=dir::$(yarn cache dir)"
+      - name: Setup Bun 🥟
+        uses: oven-sh/setup-bun@v2
 
-      - name: Cache node_modules 📦
-        uses: actions/cache@v2.1.6
-        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
-        with:
-          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
       - name: Install dependencies 👨🏻‍💻
-        run: yarn
+        run: bun install
 
       - name: Nuxt Generate 💚
-        run: yarn run generate
+        run: bun run generate
 
       - name: Github Pages Deploy 🏳️
         uses: peaceiris/actions-gh-pages@v3
