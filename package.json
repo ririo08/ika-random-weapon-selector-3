@@ -1,6 +1,7 @@
 {
   "private": true,
-  "packageManager": "bun@1.2.14",
+  "type": "module",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -10,7 +11,7 @@
     "typecheck": "nuxt typecheck"
   },
   "devDependencies": {
-    "nuxt": "^4.4.4"
+    "nuxt": "^4.7.1"
   },
   "dependencies": {}
 }
