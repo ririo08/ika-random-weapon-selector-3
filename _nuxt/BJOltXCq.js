@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{d as e,l as t,p as n,t as r}from"#entry";import{t as i}from"./BBCW2uwt.js";var a=r({},[[`render`,function(r,a){return n(),t(`div`,null,[e(i,{"is-stream":!0})])}]]);export{a as default};

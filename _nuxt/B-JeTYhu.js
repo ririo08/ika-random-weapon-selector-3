@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{c as e,d as t,h as n,i as r,l as i,p as a,r as o,t as s,u as c}from"#entry";import{t as l}from"./BBCW2uwt.js";var u={},d={class:`mt-3`},f=s(u,[[`render`,function(s,u){return a(),i(`div`,null,[u[1]||=e(`h1`,null,`Splatoon3 ランダムブキセレクター（仮）`,-1),e(`div`,d,[t(l,{"is-stream":!1})]),r(o,{to:`stream`},{default:n(()=>[...u[0]||=[c(`配信用のページはこちら`,-1)]]),_:1})])}],[`__scopeId`,`data-v-4336fe54`]]);export{f as default};
