@@ -1,0 +1,1 @@
+import{_ as t}from"./7o00X2tw.js";import{_ as o,c,b as r,o as n}from"./-_NDB2UL.js";const _={};function s(a,m){const e=t;return n(),c("div",null,[r(e,{"is-stream":!0})])}const p=o(_,[["render",s]]);export{p as default};
