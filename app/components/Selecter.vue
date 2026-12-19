@@ -7,6 +7,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), { isStream: false })
+const { baseURL } = useRuntimeConfig().app
 
 const parseWeaponCsv = (csv: string): Weapon[] => {
   const [headerLine, ...rows] = csv.trim().split('\n')
@@ -78,7 +79,7 @@ const removeAllCategory = () => {
     <div class="weapon-box" :class="{ 'is-stream': props.isStream === true }">
       <img
         class="weapon-image"
-        :src="`images/${selectedWeapon.FileName}`"
+        :src="`${baseURL}images/${selectedWeapon.FileName}`"
         :alt="selectedWeapon.Name"
       />
       <div class="title-box">

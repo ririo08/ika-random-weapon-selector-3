@@ -17,7 +17,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-        node: [18]
+        node: [22]
 
     steps:
       - name: Checkout 🛎
@@ -39,6 +39,7 @@ jobs:
         run: bun run generate
 
       - name: Github Pages Deploy 🏳️
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
