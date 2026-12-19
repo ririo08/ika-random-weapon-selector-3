@@ -1,39 +1,16 @@
-# Nuxt 3 Minimal Starter
+# スプラトゥーン3 ランダムブキセレクター
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+## 開発
 
-## Setup
+Node.js は `.node-version`、Bun は `package.json` の `packageManager` を参照してください。
 
-Make sure to install the dependencies:
-
-```bash
-bun install
-```
-
-## Development Server
-
-Start the development server on http://localhost:3000
-
-```bash
+```sh
+bun install --frozen-lockfile
 bun run dev
 ```
 
-## Production
-
-Build the application for production:
-
-```bash
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-
+`bun run generate` で静的サイトを `.output/public/` に生成します。
+GitHub Actions は PR でビルドのみを実行し、`main` への push でのみ GitHub Pages 向けに公開します。
 
 ## ブキ一覧
 
