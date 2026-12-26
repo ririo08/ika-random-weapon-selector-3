@@ -109,113 +109,125 @@ const removeAllCategory = () => {
       </div>
     </div>
   </div>
-  <div v-else class="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-    <UCard class="rounded-3xl shadow-sm" :ui="{ body: 'p-4 sm:p-6', header: 'px-4 py-4 sm:px-6' }">
-      <template #header>
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <UIcon name="i-lucide-dices" class="size-5 text-violet-600" />
-            <h2 class="font-bold text-slate-900">抽選結果</h2>
+  <UCard
+    v-else
+    variant="outline"
+    class="rounded-lg bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] ring-[#e0e0e0]"
+    :ui="{ body: 'p-0 sm:p-0' }"
+  >
+    <div class="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <section aria-labelledby="result-heading" class="flex min-w-0 flex-col p-4 sm:p-6 lg:p-8">
+        <h2 id="result-heading" class="text-[20px]/[26px] font-semibold">抽選結果</h2>
+
+        <div class="flex min-w-0 flex-1 flex-col items-center justify-center px-1 pt-6 pb-6 text-center sm:pt-8 sm:pb-8" aria-live="polite">
+          <div class="grid size-52 place-items-center rounded-lg border border-[#ededed] bg-[#fafafa] sm:size-60">
+            <img
+              class="size-48 object-contain sm:size-56"
+              :class="{ 'scale-75 opacity-45': !selectedWeapon.Category }"
+              :src="`${baseURL}images/${selectedWeapon.FileName}`"
+              :alt="selectedWeapon.Category ? selectedWeapon.Name : ''"
+              width="256"
+              height="256"
+            />
           </div>
-          <UBadge :color="selectedWeapon.Category ? 'primary' : 'neutral'" variant="subtle" size="lg" :class="selectedWeapon.Category ? 'text-violet-800' : ''">
-            {{ selectedWeapon.Category || '抽選前' }}
-          </UBadge>
-        </div>
-      </template>
-
-      <div class="result-stage relative isolate flex flex-col items-center overflow-hidden rounded-2xl px-4 py-6 text-center sm:px-6 sm:py-8" aria-live="polite">
-        <div class="absolute -z-10 -top-20 -left-16 h-56 w-56 rotate-12 rounded-[40%_60%_55%_45%] bg-violet-200/60" aria-hidden="true" />
-        <div class="absolute -z-10 -right-16 -bottom-20 h-52 w-52 -rotate-12 rounded-[58%_42%_48%_52%] bg-lime-200/75" aria-hidden="true" />
-        <div class="rounded-3xl border border-violet-200 bg-white p-3 shadow-sm">
-          <img
-            class="size-44 sm:size-52 object-contain"
-            :src="`${baseURL}images/${selectedWeapon.FileName}`"
-            :alt="selectedWeapon.Name"
-            width="256"
-            height="256"
-          />
-        </div>
-        <p class="mt-4 text-xs font-bold tracking-[0.2em] text-violet-700">YOUR WEAPON</p>
-        <p data-testid="weapon-name" class="mt-2 max-w-full break-words text-xl leading-relaxed font-black text-slate-900 sm:text-2xl">
-          {{ selectedWeapon.Name }}
-        </p>
-      </div>
-
-      <UButton
-        block
-        size="xl"
-        color="primary"
-        icon="i-lucide-shuffle"
-        class="mt-4 justify-center bg-violet-700 py-3 font-bold text-white hover:bg-violet-800 active:bg-violet-900 disabled:bg-violet-200 disabled:text-violet-700"
-        :disabled="weaponList.length === 0"
-        @click="drawWeapon"
-      >
-        ランダム生成
-      </UButton>
-      <p class="mt-3 text-center text-sm text-slate-500">
-        {{ weaponList.length > 0 ? `対象の${weaponList.length}種類から抽選します。` : 'ブキの種類を1つ以上選んでください。' }}
-      </p>
-    </UCard>
-
-    <UCard class="rounded-3xl shadow-sm" :ui="{ body: 'p-4 sm:p-6', header: 'px-4 py-4 sm:px-6' }">
-      <template #header>
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <UIcon name="i-lucide-list-filter" class="size-5 text-violet-600" />
-            <h2 class="font-bold text-slate-900">ブキの種類</h2>
-          </div>
-          <UBadge color="neutral" variant="subtle">
-            {{ selectedCategories.length }} / {{ categories.length }} 種類
-          </UBadge>
-        </div>
-      </template>
-
-      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p class="text-xs font-semibold text-slate-500">抽選対象</p>
-          <p class="mt-1 text-3xl leading-none font-black tabular-nums text-violet-700" aria-live="polite">
-            {{ weaponList.length }} <span class="text-sm font-semibold text-slate-500">/ {{ allWeapons.length }} ブキ</span>
+          <p class="mt-5 text-xs/4 font-medium text-[#616161]">
+            {{ selectedWeapon.Category || '未抽選' }}
+          </p>
+          <p
+            data-testid="weapon-name"
+            class="mt-1 grid min-h-16 w-full max-w-full place-items-center break-words text-[24px]/8 font-semibold sm:min-h-9 sm:text-[28px]/9"
+          >
+            {{ selectedWeapon.Category ? selectedWeapon.Name : 'ブキを抽選しましょう' }}
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <UButton size="sm" color="primary" variant="soft" icon="i-lucide-list-checks" class="text-violet-800" @click="addAllCategory">
+
+        <div class="flex flex-col items-center gap-2">
+          <UButton
+            size="xl"
+            color="primary"
+            icon="i-lucide-shuffle"
+            class="min-h-12 w-full justify-center rounded-md py-3 font-semibold text-white hover:bg-[#115ea3] active:bg-[#0c3b5e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242424] disabled:bg-[#e0e0e0] disabled:text-[#616161] disabled:opacity-100 sm:max-w-[256px]"
+            :disabled="weaponList.length === 0"
+            @click="drawWeapon"
+          >
+            ランダム生成
+          </UButton>
+          <p class="text-center text-sm/5 text-[#616161]">
+            {{ weaponList.length > 0 ? `${weaponList.length}種類のブキから抽選` : 'ブキの種類を1つ以上選んでください。' }}
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="filters-heading" class="min-w-0 border-t border-[#e0e0e0] p-4 sm:p-6 lg:border-t-0 lg:border-l lg:p-8">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="filters-heading" class="text-[20px]/[26px] font-semibold">ブキの種類</h2>
+          <p class="shrink-0 text-xs/4 tabular-nums text-[#616161]">
+            {{ selectedCategories.length }} / {{ categories.length }} 選択中
+          </p>
+        </div>
+        <p class="mt-2 text-sm/5 text-[#616161]">
+          抽選に含めたいブキの種類にチェックを入れてください。
+        </p>
+
+        <div class="mt-5 flex items-center gap-2 rounded-md bg-[#f5f5f5] px-4 py-3" aria-live="polite">
+          <p class="flex-1 text-sm/5 font-medium">抽選対象のブキ</p>
+          <p class="flex items-baseline gap-1 tabular-nums">
+            <span class="text-[24px]/8 font-semibold">{{ weaponList.length }}</span>
+            <span class="text-sm/5 text-[#616161]">/ {{ allWeapons.length }}</span>
+          </p>
+        </div>
+
+        <div class="mt-3 mb-1 flex flex-wrap items-center gap-2">
+          <UButton
+            size="sm"
+            color="neutral"
+            variant="outline"
+            class="min-h-11 rounded-md px-3 font-medium"
+            @click="addAllCategory"
+          >
             全てチェック
           </UButton>
-          <UButton size="sm" color="neutral" variant="outline" icon="i-lucide-x" @click="removeAllCategory">
+          <UButton
+            size="sm"
+            color="neutral"
+            variant="outline"
+            class="min-h-11 rounded-md px-3 font-medium"
+            @click="removeAllCategory"
+          >
             全て外す
           </UButton>
         </div>
-      </div>
 
-      <div class="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
-        <div
-          v-for="category in categories"
-          :key="category"
-          class="flex min-w-0 items-center justify-between gap-2 rounded-xl border px-3 py-3 transition-colors"
-          :class="selectedCategories.includes(category) ? 'border-violet-200 bg-violet-50/70' : 'border-slate-200 bg-white'"
-        >
+        <fieldset class="grid grid-cols-1 gap-x-3 min-[360px]:grid-cols-2" aria-labelledby="filters-heading">
           <UCheckbox
+            v-for="category in categories"
+            :key="category"
             :model-value="selectedCategories.includes(category)"
             :label="category"
+            :aria-label="`${category}、${categoryCounts[category]}ブキ`"
             size="md"
-            :ui="{ label: 'font-semibold text-slate-800' }"
+            class="min-h-11 min-w-0 items-center rounded-md px-2 transition-colors hover:bg-[#f5f5f5]"
+            :ui="{
+              root: 'items-center',
+              container: 'items-center',
+              base: 'rounded-sm focus-visible:ring-[#242424] focus-visible:ring-offset-2',
+              wrapper: 'min-w-0 flex-1',
+              label: 'flex min-h-11 cursor-pointer items-center justify-between gap-1 text-sm font-normal text-[#242424]',
+            }"
             @update:model-value="toggleCategory(category, $event === true)"
-          />
-          <span class="shrink-0 text-xs font-medium tabular-nums text-slate-500" aria-hidden="true">{{ categoryCounts[category] }}</span>
-        </div>
-      </div>
-      <p class="mt-4 text-xs leading-relaxed text-slate-500">
-        チェックした種類のブキだけがランダム生成の対象になります。
-      </p>
-    </UCard>
-  </div>
+          >
+            <template #label>
+              <span>{{ category }}</span>
+              <span class="shrink-0 text-xs/4 text-[#616161] tabular-nums" aria-hidden="true">{{ categoryCounts[category] }}</span>
+            </template>
+          </UCheckbox>
+        </fieldset>
+      </section>
+    </div>
+  </UCard>
 </template>
 
 <style scoped>
-.result-stage {
-  background: linear-gradient(148deg, #f5f3ff, #fafafa 55%, #f7fee7);
-}
-
 .stream-selector button,
 .stream-selector input[type='checkbox'] {
   all: revert;

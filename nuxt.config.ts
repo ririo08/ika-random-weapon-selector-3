@@ -12,8 +12,6 @@ export default defineNuxtConfig({
         'lucide:monitor-play',
         'lucide:dices',
         'lucide:shuffle',
-        'lucide:list-filter',
-        'lucide:list-checks',
       ],
     },
   },

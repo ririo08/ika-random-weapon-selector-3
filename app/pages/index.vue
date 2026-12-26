@@ -1,49 +1,47 @@
 <template>
-  <main class="min-h-screen bg-slate-50 text-slate-900">
-    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-10">
-      <header class="hero relative isolate overflow-hidden rounded-3xl px-5 py-7 text-white shadow-lg sm:px-9 sm:py-9">
-        <div class="absolute -top-14 -right-10 -z-10 h-48 w-48 rotate-12 rounded-[40%_60%_45%_55%] bg-lime-300/20 sm:h-64 sm:w-64" aria-hidden="true" />
-        <div class="absolute -right-28 -bottom-24 -z-10 h-56 w-72 -rotate-12 rounded-[42%_58%_40%_60%] bg-fuchsia-400/25 sm:h-64 sm:w-96" aria-hidden="true" />
-        <div class="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-          <div>
-            <div class="mb-3 flex items-center gap-2">
-              <UBadge color="neutral" variant="solid" class="bg-lime-300 px-2.5 text-slate-900 font-bold tracking-widest">SPLATOON 3</UBadge>
-              <span class="text-xs font-semibold tracking-widest text-violet-100">RANDOM WEAPON SELECTOR</span>
-            </div>
-            <h1 class="text-2xl leading-relaxed font-black sm:text-4xl">
-              ランダムブキセレクター
-            </h1>
-            <p class="mt-2 max-w-xl text-sm leading-relaxed text-violet-100 sm:text-base">
-              今日はどのブキで遊ぶ？ 好きな種類を選んで、ランダムにブキを決めよう！
-            </p>
-          </div>
-          <UButton
-            to="/stream"
-            icon="i-lucide-monitor-play"
-            trailing-icon="i-lucide-chevron-right"
-            color="neutral"
-            variant="solid"
-            size="lg"
-            class="shrink-0 bg-white/95 text-slate-900 hover:bg-white"
-          >
-            配信用ページ
-          </UButton>
+  <div class="selector-page min-h-screen bg-[#f5f5f5] text-[#242424]">
+    <header class="border-b border-[#e0e0e0] bg-white">
+      <div class="mx-auto flex min-h-16 max-w-[1120px] items-center justify-between gap-2 px-4 sm:px-6">
+        <div class="flex items-center gap-2 leading-5 font-semibold">
+          <UIcon name="i-lucide-dices" class="size-6 shrink-0 text-primary" />
+          <span>Splatoon 3</span>
         </div>
+        <UButton
+          to="/stream"
+          icon="i-lucide-monitor-play"
+          color="neutral"
+          variant="ghost"
+          size="md"
+          class="min-h-11 shrink-0 rounded-md px-3 font-medium text-[#424242]"
+        >
+          配信用ページ
+        </UButton>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-[1120px] px-4 pt-6 pb-8 sm:px-6 sm:pt-8">
+      <header class="mb-6">
+        <h1 class="text-[24px]/8 font-semibold sm:text-[28px]/9">
+          ランダムブキセレクター
+        </h1>
+        <p class="mt-2 text-sm/5 text-[#616161]">
+          ブキの種類を選んで、次に使うブキをランダムに決めましょう。
+        </p>
       </header>
 
-      <div class="mt-5 sm:mt-7">
-        <Selecter :is-stream="false" />
-      </div>
+      <Selecter :is-stream="false" />
 
-      <footer class="mt-7 text-center text-xs leading-relaxed text-slate-500">
-        スプラトゥーン3の非公式ファンツールです。
+      <footer class="mt-6 border-t border-[#e0e0e0] pt-4 text-xs/4 text-[#616161]">
+        スプラトゥーン3 非公式ファンツール
       </footer>
-    </div>
-  </main>
+    </main>
+  </div>
 </template>
 
 <style scoped>
-.hero {
-  background: linear-gradient(122deg, #24204a 10%, #5333a1 64%, #7c3aed 100%);
+.selector-page {
+  /* Fluent 2: neutral surfaces, one brand accent, platform-native typography. */
+  --ui-primary: #0f6cbd;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, 'Noto Sans JP', sans-serif;
 }
 </style>
