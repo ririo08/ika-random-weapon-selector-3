@@ -1,17 +1,20 @@
-<script setup lang="ts"></script>
-
 <template>
-  <div>
-    <h1>Splatoon3 ランダムブキセレクター（仮）</h1>
-    <div class="mt-3">
-      <Selecter :is-stream="false" />
-    </div>
-    <NuxtLink to="stream">配信用のページはこちら</NuxtLink>
-  </div>
-</template>
+  <main class="min-h-screen bg-muted">
+    <UContainer class="max-w-3xl space-y-4 py-6 sm:space-y-6 sm:py-10">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 class="text-xl font-semibold text-highlighted sm:text-2xl">
+          ランダムブキセレクター
+        </h1>
+        <UButton
+          to="/stream"
+          icon="i-lucide-monitor-play"
+          color="neutral"
+          variant="ghost"
+          label="配信用ページ"
+        />
+      </div>
 
-<style scoped>
-.mt-3 {
-  margin-top: 3rem;
-}
-</style>
+      <Selecter :is-stream="false" />
+    </UContainer>
+  </main>
+</template>
