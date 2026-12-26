@@ -19,6 +19,7 @@ GitHub Actions は PR でビルドのみを実行し、`main` への push での
 リールガンは従来どおり「シューター」に分類しています。
 
 - バージョン・追加内容: [任天堂の更新データ](https://support.nintendo.com/jp/switch/software_support/av5ja/index.html)
-- ブキ名・新規アイコンの参照元: [stat.inkのSplatoon 3ブキ一覧](https://stat.ink/api-info/weapon3?_lang_=ja-JP)
+- ブキ名: [stat.inkのSplatoon 3ブキ一覧](https://stat.ink/api-info/weapon3?_lang_=ja-JP)
+- 追加ブキの画像: [Leanny/splat3 の weapon_flat](https://github.com/Leanny/splat3/tree/b669d55e0eef1f1a7f18cb7468c636ed7746c189/images/weapon_flat)（ゲーム内の256×256アイコンを透過・可逆WebPに変換）
 
 新しいブキを追加するときは、`weapon.csv` の1行と `public/images/` の対応画像をセットで追加してください。
