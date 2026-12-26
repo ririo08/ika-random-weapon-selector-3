@@ -10,7 +10,6 @@ export default defineNuxtConfig({
     clientBundle: {
       icons: [
         'lucide:monitor-play',
-        'lucide:dices',
         'lucide:shuffle',
       ],
     },
