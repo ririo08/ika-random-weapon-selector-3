@@ -1,9 +1,27 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 const title = 'スプラトゥーン3 ランダムブキセレクター'
 export default defineNuxtConfig({
+  modules: ['@nuxt/ui'],
+  css: ['~/assets/css/main.css'],
+  ui: { fonts: false },
+  icon: {
+    provider: 'none',
+    fallbackToApi: false,
+    clientBundle: {
+      icons: [
+        'lucide:monitor-play',
+        'lucide:dices',
+        'lucide:shuffle',
+        'lucide:list-filter',
+        'lucide:list-checks',
+      ],
+    },
+  },
+  colorMode: { preference: 'light', fallback: 'light' },
   app: {
     baseURL: '/ika-random-weapon-selector-3/',
     head: {
+      htmlAttrs: { lang: 'ja' },
       title: title,
       meta: [
         { charset: 'utf-8' },
