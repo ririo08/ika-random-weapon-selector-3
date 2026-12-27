@@ -180,7 +180,7 @@ const removeAllCategory = () => {
           size="xl"
           icon="i-lucide-shuffle"
           label="ランダム生成"
-          class="min-h-11 touch-manipulation motion-reduce:transition-none sm:w-auto"
+          class="min-h-11 touch-manipulation hover:bg-green-800 active:bg-green-900 motion-reduce:transition-none sm:w-auto"
           :aria-describedby="weaponList.length === 0 ? 'empty-selection' : undefined"
           :disabled="weaponList.length === 0"
           @click="drawWeapon"
@@ -233,7 +233,7 @@ const removeAllCategory = () => {
       >
         <template #label="{ item }">
           <span>{{ item.label }}</span>
-          <span class="text-xs text-muted tabular-nums">{{ item.count }}</span>
+          <span class="text-xs text-toned tabular-nums">{{ item.count }}</span>
         </template>
       </UCheckboxGroup>
     </template>
