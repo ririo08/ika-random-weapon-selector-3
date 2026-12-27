@@ -1,5 +1,10 @@
 # スプラトゥーン3 ランダムブキセレクター
 
+## 使い方
+
+通常画面ではブキの種類を選び、対象数を確認してランダム抽選できます。選択した種類と抽選結果はURLに保存され、共有・再読み込み・戻る/進む操作で復元できます。
+配信用ページ（`/stream/`）は OBS などに取り込めるよう、透過背景と従来の表示レイアウトを維持しています。
+
 ## 開発
 
 Node.js は `.node-version`、Bun は `package.json` の `packageManager` を参照してください。
@@ -7,6 +12,7 @@ Node.js は `.node-version`、Bun は `package.json` の `packageManager` を参
 ```sh
 bun install --frozen-lockfile
 bun run dev
+bun test
 ```
 
 `bun run generate` で静的サイトを `.output/public/` に生成します。
