@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { CheckboxGroupItem } from '@nuxt/ui'
 import type { Weapon } from '~/types/Weapon'
+import { allCategories, categoriesFromQuery, categoriesToQuery, weaponFromQuery } from '~/utils/selectorState'
 import weaponsCsv from '~~/weapon.csv?raw'
 
 interface Props {
@@ -9,6 +10,8 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), { isStream: false })
 const { baseURL } = useRuntimeConfig().app
+const route = useRoute()
+const router = useRouter()
 
 const parseWeaponCsv = (csv: string): Weapon[] => {
   const [headerLine, ...rows] = csv.trim().split('\n')
@@ -26,42 +29,75 @@ const parseWeaponCsv = (csv: string): Weapon[] => {
 
 const allWeapons: Weapon[] = parseWeaponCsv(weaponsCsv)
 
-const categories = ref<string[]>([
-  'シューター',
-  'ローラー',
-  'チャージャー',
-  'スロッシャー',
-  'スピナー',
-  'マニューバー',
-  'シェルター',
-  'ブラスター',
-  'フデ',
-  'ストリンガー',
-  'ワイパー',
-])
+const categories = allCategories
 
-const selectedCategories = ref<string[]>([...categories.value])
+const selectedCategories = ref<string[]>([...categories])
 
 const weaponList = computed(() =>
   allWeapons.filter((weapon) => selectedCategories.value.includes(weapon.Category))
 )
 const categoryCounts = Object.fromEntries(
-  categories.value.map((category) => [
+  categories.map((category) => [
     category,
     allWeapons.filter((weapon) => weapon.Category === category).length,
   ])
 )
 
-const categoryItems: CheckboxGroupItem[] = categories.value.map((category) => ({
-  label: `${category} (${categoryCounts[category]})`,
+const categoryItems = categories.map((category) => ({
+  label: category,
   value: category,
-}))
+  count: categoryCounts[category],
+})) satisfies CheckboxGroupItem[]
 
-const selectedWeapon = ref<Weapon>({
+const initialWeapon: Weapon = {
   Category: '',
   Name: 'オススメ武器をピックアップ！',
   FileName: 'default.png',
+}
+
+const selectedWeapon = ref<Weapon>(initialWeapon)
+const hasMounted = ref(false)
+const announcement = ref('')
+let drawCount = 0
+
+const restoreUrlState = () => {
+  if (props.isStream) return
+  const nextCategories = categoriesFromQuery(route.query.categories)
+  if (nextCategories.join(',') !== selectedCategories.value.join(',')) {
+    selectedCategories.value = nextCategories
+  }
+  const nextWeapon = weaponFromQuery(allWeapons, route.query.weapon) ?? initialWeapon
+  if (selectedWeapon.value.FileName !== nextWeapon.FileName) {
+    selectedWeapon.value = nextWeapon
+    announcement.value = nextWeapon.Category ? `抽選結果：${nextWeapon.Name}` : '未抽選'
+  }
+}
+
+const syncUrlState = () => {
+  if (props.isStream || !hasMounted.value) return
+  const query = { ...route.query }
+  const filters = categoriesToQuery(selectedCategories.value)
+  if (filters === undefined) delete query.categories
+  else query.categories = filters
+  if (selectedWeapon.value.Category) query.weapon = selectedWeapon.value.FileName
+  else delete query.weapon
+  void router.push({ query, hash: route.hash })
+}
+
+// A statically generated page hydrates the default state first, then restores
+// the URL on the client without replacing or remounting the control elements.
+onMounted(() => {
+  restoreUrlState()
+  hasMounted.value = true
 })
+watch(() => route.query, () => {
+  if (hasMounted.value) restoreUrlState()
+})
+
+const updateCategories = (value: string[]) => {
+  selectedCategories.value = categories.filter((category) => value.includes(category))
+  syncUrlState()
+}
 
 const drawWeapon = () => {
   if (weaponList.value.length === 0) return
@@ -69,14 +105,18 @@ const drawWeapon = () => {
   const pickedWeapon = weaponList.value[randomNumber]
   if (!pickedWeapon) return
   selectedWeapon.value = pickedWeapon
+  if (!props.isStream) {
+    announcement.value = `抽選結果：${pickedWeapon.Name}、${++drawCount}回目`
+    syncUrlState()
+  }
 }
 
 const addAllCategory = () => {
-  selectedCategories.value = [...categories.value]
+  updateCategories([...categories])
 }
 
 const removeAllCategory = () => {
-  selectedCategories.value = []
+  updateCategories([])
 }
 </script>
 
@@ -110,12 +150,14 @@ const removeAllCategory = () => {
     </div>
   </div>
   <UCard v-else>
-    <div class="flex flex-col items-center gap-4 sm:flex-row sm:gap-6" aria-live="polite">
+    <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ announcement }}</p>
+    <div class="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
       <div class="shrink-0 rounded-lg bg-elevated p-2">
         <img
           class="size-36 object-contain sm:size-48"
           :src="`${baseURL}images/${selectedWeapon.FileName}`"
-          :alt="selectedWeapon.Category ? selectedWeapon.Name : ''"
+          alt=""
+          fetchpriority="high"
           width="256"
           height="256"
         />
@@ -138,10 +180,14 @@ const removeAllCategory = () => {
           size="xl"
           icon="i-lucide-shuffle"
           label="ランダム生成"
-          class="sm:w-auto"
+          class="min-h-11 touch-manipulation motion-reduce:transition-none sm:w-auto"
+          :aria-describedby="weaponList.length === 0 ? 'empty-selection' : undefined"
           :disabled="weaponList.length === 0"
           @click="drawWeapon"
         />
+        <p v-if="weaponList.length === 0" id="empty-selection" class="text-sm text-muted">
+          ブキの種類を1つ以上選択してください。
+        </p>
       </div>
     </div>
 
@@ -149,7 +195,7 @@ const removeAllCategory = () => {
       <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <h2 class="font-semibold text-highlighted">ブキの種類</h2>
-          <UBadge color="neutral" variant="subtle" aria-live="polite">
+          <UBadge color="neutral" variant="subtle" role="status" aria-live="polite" aria-atomic="true" class="tabular-nums">
             {{ weaponList.length }} / {{ allWeapons.length }} ブキ
           </UBadge>
         </div>
@@ -158,25 +204,38 @@ const removeAllCategory = () => {
             color="neutral"
             variant="outline"
             label="全てチェック"
+            class="min-h-11 touch-manipulation motion-reduce:transition-none"
             @click="addAllCategory"
           />
           <UButton
             color="neutral"
             variant="outline"
             label="全て外す"
+            class="min-h-11 touch-manipulation motion-reduce:transition-none"
             @click="removeAllCategory"
           />
         </UFieldGroup>
       </div>
 
       <UCheckboxGroup
-        v-model="selectedCategories"
+        :model-value="selectedCategories"
         :items="categoryItems"
+        @update:model-value="updateCategories"
         variant="card"
         color="neutral"
         aria-label="ブキの種類"
-        :ui="{ fieldset: 'grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:grid-cols-3', item: 'min-h-11' }"
-      />
+        :ui="{
+          fieldset: 'grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:grid-cols-3',
+          item: 'min-h-11 touch-manipulation motion-reduce:transition-none',
+          wrapper: 'min-w-0 flex-1',
+          label: 'flex items-center justify-between gap-1',
+        }"
+      >
+        <template #label="{ item }">
+          <span>{{ item.label }}</span>
+          <span class="text-xs text-muted tabular-nums">{{ item.count }}</span>
+        </template>
+      </UCheckboxGroup>
     </template>
   </UCard>
 </template>
