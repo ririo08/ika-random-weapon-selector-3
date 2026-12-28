@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+/* Both routes intentionally use a light theme, including OBS controls. */
+html {
+  color-scheme: only light;
+}
+
 html:has(.stream-page),
 body:has(.stream-page) {
   background-color: transparent;
