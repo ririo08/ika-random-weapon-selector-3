@@ -1,3 +1,10 @@
+<script setup lang="ts">
+definePageMeta({ colorMode: 'light' })
+useHead({
+  meta: [{ name: 'color-scheme', content: 'only light' }],
+})
+</script>
+
 <template>
   <div class="stream-page">
     <Selecter :is-stream="true" />

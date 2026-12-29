@@ -1,7 +1,9 @@
 <script setup lang="ts">
-definePageMeta({ colorMode: 'light' })
 useHead({
-  meta: [{ name: 'theme-color', content: '#f8fafc' }],
+  meta: [
+    { name: 'theme-color', content: '#f8fafc', media: '(prefers-color-scheme: light)', key: 'theme-light' },
+    { name: 'theme-color', content: '#0f172a', media: '(prefers-color-scheme: dark)', key: 'theme-dark' },
+  ],
 })
 </script>
 
@@ -36,7 +38,11 @@ useHead({
 /* Keep the Nuxt UI primary token, using a darker shade for white CTA text. */
 .selector-page {
   --ui-primary: var(--color-green-700);
-  color-scheme: light;
   -webkit-tap-highlight-color: color-mix(in srgb, var(--ui-primary) 20%, transparent);
+}
+
+/* Use a lighter primary on the dark palette for accessible inverted text. */
+:global(.dark .selector-page) {
+  --ui-primary: var(--color-green-400);
 }
 </style>
