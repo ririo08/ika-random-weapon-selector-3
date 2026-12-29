@@ -1,8 +1,22 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-/* Both routes intentionally use a light theme, including OBS controls. */
-html {
+/* Declare native theme support before hydration; follow Nuxt Color Mode. */
+:root {
+  color-scheme: light dark;
+}
+
+:root.light {
+  color-scheme: only light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+/* The OBS route must never darken its native controls. */
+:root:has(.stream-page),
+body:has(.stream-page) {
   color-scheme: only light;
 }
 

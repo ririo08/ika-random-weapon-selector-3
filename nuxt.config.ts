@@ -14,7 +14,8 @@ export default defineNuxtConfig({
       ],
     },
   },
-  colorMode: { preference: 'light', fallback: 'light' },
+  // Use an app-specific key so previous releases' persisted light mode cannot override the OS.
+  colorMode: { preference: 'system', fallback: 'light', storageKey: 'ika-selector-color-mode' },
   app: {
     baseURL: '/ika-random-weapon-selector-3/',
     head: {
@@ -23,7 +24,7 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'color-scheme', content: 'only light' },
+        { name: 'color-scheme', content: 'light dark' },
         { name: 'description', content: '' },
         { name: 'format-detection', content: 'telephone=no' },
         { property: 'og:type', content: 'website' },
