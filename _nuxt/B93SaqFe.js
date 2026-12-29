@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{Et as e,Ut as t,kt as n}from"#entry";import{t as r}from"./Cd_GZ9jM.js";import{t as i}from"./BmP83cE4.js";var a={},o={class:`stream-page`},s=i(a,[[`render`,function(i,a){return t(),e(`div`,o,[n(r,{"is-stream":!0})])}],[`__scopeId`,`data-v-4f224cd1`]]);export{s as default};
