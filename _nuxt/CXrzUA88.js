@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Et as e,Ut as a,Z as n,jt as r,kt as i}from"#entry";import{t}from"./Cymo6Dge.js";import{t as o}from"./BmP83cE4.js";var s={class:`stream-page`},c=o(r({__name:`stream`,setup(r){return n({meta:[{name:`color-scheme`,content:`only light`}]}),(n,r)=>(a(),e(`div`,s,[i(t,{"is-stream":!0})]))}}),[[`__scopeId`,`data-v-33df1492`]]);export{c as default};
